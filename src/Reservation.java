@@ -3,7 +3,7 @@ public class Reservation {
     private String guest_name;
     private int roomNumber;
 
-    public Reservation(String guest_name){
+    public Reservation(String guest_name,  int roomNumber) {
         this.guest_name = guest_name;
         this.roomNumber = roomNumber;
     }

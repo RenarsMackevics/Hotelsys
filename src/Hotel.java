@@ -15,14 +15,23 @@ public class Hotel {
         if(taken){
             System.out.println("Room number " + roomNumber + " is already taken");
         }
+        else {
+            reservations.add(new Reservation(guestName, roomNumber));
+            System.out.println("Room has been reserved");
+        }
 
     }
 
     public void checkAvailability() {
 
-        List<Integer> availableRooms = reservations.stream()
+        List<Integer> reservedRooms = reservations.stream()
                 .map(Reservation::getRoomNumber)
                 .toList();
+
+        System.out.println("Available rooms:");
+        rooms.stream()
+                .filter(room -> !reservedRooms.contains(room))
+                .forEach(System.out::println);
 
     }
 

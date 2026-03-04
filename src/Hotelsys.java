@@ -7,7 +7,7 @@ public class Hotelsys {
     Hotel hotel = new Hotel();
 
 
-    private void start(){
+    public void start(){
         while(true){
             System.out.println("====Grand-Budapest-Hotel==== \n" +
                     " 1) Make reservation  \n" +
