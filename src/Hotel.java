@@ -1,44 +1,72 @@
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class Hotel {
 
-    private List<Integer> rooms = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+    private List<Room> rooms = new ArrayList<>();
     private List<Reservation> reservations = new ArrayList<>();
 
-    public void makeReservation(String guestName , int roomNumber) {
-
-        boolean taken = reservations.stream()
-                .anyMatch(r -> r.getRoomNumber() == roomNumber);
-
-        if(taken){
-            System.out.println("Room number " + roomNumber + " is already taken");
+    public Hotel() {
+        // create rooms 1..10
+        for (int i = 1; i <= 10; i++) {
+            rooms.add(new Room(i));
         }
-        else {
-            reservations.add(new Reservation(guestName, roomNumber));
-            System.out.println("Room has been reserved");
+    }
+
+    // Helper: find a Room object by room number
+    private Room findRoom(int roomNumber) {
+        return rooms.stream()
+                .filter(r -> r.getRoomNumber() == roomNumber)
+                .findFirst()
+                .orElse(null);
+    }
+
+    public void makeReservation(int roomNumber, List<String> guestNames) {
+
+        if (guestNames.size() > 3) {
+            System.out.println("Max 3 guests per room.");
+            return;
         }
 
+        Room room = findRoom(roomNumber);
+        if (room == null) {
+            System.out.println("Room number " + roomNumber + " does not exist");
+            return;
+        }
+
+        // since you want "enter up to 3 guests and that's it" => room must be empty
+        if (!room.getGuests().isEmpty()) {
+            System.out.println("Room number " + roomNumber + " is already reserved");
+            return;
+        }
+
+        for (String name : guestNames) {
+            room.addGuest(name);
+            reservations.add(new Reservation(name, roomNumber)); // keep your log
+        }
+
+        System.out.println("Room " + roomNumber + " reserved for: " + room.getGuests());
     }
 
     public void checkAvailability() {
 
-        List<Integer> reservedRooms = reservations.stream()
-                .map(Reservation::getRoomNumber)
-                .toList();
-
-        System.out.println("Available rooms:");
+        System.out.println("Available rooms (not full):");
         rooms.stream()
-                .filter(room -> !reservedRooms.contains(room))
+                .filter(r -> r.getGuests().isEmpty())
+                .map(Room::getRoomNumber)
                 .forEach(System.out::println);
-
     }
 
-    public void viewTakenRooms(){
+    public void viewTakenRooms() {
+        // "Taken" now means "has at least 1 guest"
+        System.out.println("Taken rooms:");
+        rooms.stream()
+                .filter(r -> !r.getGuests().isEmpty())
+                .forEach(System.out::println);
+    }
 
+    public void viewReservations() {
+        // Your old behavior (prints every reservation entry)
         reservations.forEach(System.out::println);
-
     }
-
 }

@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Hotelsys {
@@ -21,11 +22,26 @@ public class Hotelsys {
 
             switch (choice){
                 case 1:
-                    System.out.print("Enter Guest Name: ");
-                    String name = sc.nextLine();
                     System.out.print("Enter room number: ");
                     int roomNumber = sc.nextInt();
-                    hotel.makeReservation(name, roomNumber);
+                    sc.nextLine(); // consume newline
+
+                    ArrayList<String> guests = new ArrayList<>();
+
+                    for (int i = 1; i <= 3; i++) {
+                        System.out.print("Enter guest " + i + " name (or press Enter to finish): ");
+                        String guest = sc.nextLine().trim();
+
+                        if (guest.isEmpty()) break;
+                        guests.add(guest);
+                    }
+
+                    if (guests.isEmpty()) {
+                        System.out.println("No guests entered. Reservation canceled.");
+                        break;
+                    }
+
+                    hotel.makeReservation(roomNumber, guests);
                     break;
                 case 2:
                     hotel.checkAvailability();
